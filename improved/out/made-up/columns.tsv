@@ -1,0 +1,94 @@
+role	column	label
+id	officer_id	officer id
+class	academy_class	academy class 1 to 17
+ppd_rank	ppd_rank_in_class	PPD rank of the applicant in its class
+predictor	age	Age
+race	race	Race (1 = non-white)
+predictor	sex	Sex (1=female)
+predictor	recipient_of_veteran_s_preference	Recipient of veteran’s Preference (1=yes)
+predictor	military_reserve_status	Military Reserve Status (1=yes)
+predictor	number_of_files	Number of Files
+predictor	total_n_of_addresses_in_past_10_years	Total # of addresses in past 10 years
+predictor	registered_voter_in_philadelphia	Registered voter in Philadelphia (1=yes)
+predictor	registered_voter_in_other_location	Registered voter in other location (1=yes)
+predictor	has_valid_pa_driver_s_license	Has valid PA driver’s license (1=yes)
+predictor	pa_license_ever_suspended	PA license ever suspended (1=yes)
+predictor	license_from_other_state_suspended	License from other state suspended (1=yes)
+predictor	ever_involved_in_car_accident	Ever involved in car accident (1=yes)
+predictor	total_n_of_car_accidents_involved_in	Total # of car accidents involved in
+predictor	received_traffic_ticket_in_past_5_years	Received trafﬁc ticket in past 5 years (1=yes)
+predictor	total_n_of_traffic_tickets_issused	Total # of trafﬁc tickets issused
+predictor	years_of_schooling	Years of schooling
+predictor	total_n_of_schools_listed	Total # of schools listed
+predictor	total_n_of_prior_jobs	Total # of prior jobs
+predictor	any_length_of_unemployment	Any length of unemployment? (1=yes)
+predictor	ever_been_dismissed_fired	Ever been dismissed / ﬁred (1=yes)
+predictor	ever_been_dismissed_from_organization	Ever been dismissed from organization (1=yes)
+predictor	ever_member_of_violent_organization	Ever member of violent organization (1=yes)
+predictor	behind_on_bills	Behind on bills? (1=yes)
+predictor	any_loans_debt_in_excess_of_usd1000	Any loans, debt in excess of $1000 (1=yes)
+predictor	total_amount_owed_consumer_debt_usd	Total amount owed-consumer debt (USD)
+predictor	ever_filed_for_bankruptcy	Ever ﬁled for bankruptcy (1=yes)
+predictor	under_court_order	Under court order? (1=yes)
+predictor	ever_member_of_military	Ever member of military (1=yes)
+predictor	type_of_military_discharge	Type of military discharge
+predictor	any_parent_a_police_officer	Any parent a police ofﬁcer (1=yes)
+predictor	total_n_of_children	Total # of children
+predictor	total_n_of_siblings	Total # of siblings
+predictor	total_n_of_family_members_arrested	Total # of family members arrested
+predictor	currently_charged_with_any_crime	Currently charged with any crime (1=yes)
+predictor	currently_on_probation_parole	Currently on probation/parole (1=yes)
+predictor	presently_free_on_bail_or_ror	Presently free on bail or ROR (1=yes)
+predictor	currently_wanted_on_outstanding_warrant	Currently wanted on outstanding warrant (1=yes)
+predictor	currently_subject_of_a_protection_from_abuse_com	Currently subject of a protection from abuse complaint (1=yes)
+predictor	currently_under_indictment	Currently under indictment (1=yes)
+predictor	ever_interviewed_or_questioned_by_law_enforcemen	Ever interviewed or questioned by law enforcement? (1=yes)
+predictor	ever_been_arrested	Ever been arrested? (1=yes)
+predictor	ever_been_convicted_of_a_crime	Ever been convicted of a crime? (1=yes)
+predictor	ever_on_probation_parole	Ever on probation / parole? (1=yes)
+predictor	ever_paid_a_fine	Ever paid a ﬁne? (1=yes)
+predictor	ever_had_to_pay_restitution	Ever had to pay restitution? (1=yes)
+predictor	ever_had_to_pay_any_court_cost	Ever had to pay any court cost? (1=yes)
+predictor	ever_had_to_post_bail	Ever had to post bail? (1=yes)
+predictor	ever_lost_or_forfeited_posted_bail	Ever lost or forfeited posted bail? (1=yes)
+predictor	ever_been_a_defendant_in_a_criminal_case	Ever been a defendant in a criminal case (1=yes)
+predictor	ever_been_questioned_about_a_crime	Ever been questioned about a crime (1=yes)
+predictor	ever_received_a_subpoena	Ever received a subpoena (1=yes)
+predictor	ever_plead_no_contest_to_a_criminal_charge	"Ever plead ""no contest"" to a criminal charge (1=yes)"
+predictor	ever_had_police_come_to_your_house_to_investigat	Ever had police come to your house to investigate a crime (1=yes)
+predictor	ever_been_subject_of_a_protection_from_abuse_ord	Ever been subject of a protection from abuse order (1=yes)
+predictor	ever_been_subject_of_a_criminal_complaint	Ever been subject of a criminal complaint (1=yes)
+predictor	ever_been_a_character_witness	Ever been a character witness (1=yes)
+predictor	ever_been_investigated_for_child_abuse_neglect	Ever been investigated for child abuse / neglect(1=yes)
+predictor	ever_been_investigated_for_spousal_abuse	Ever been investigated for spousal abuse (1=yes)
+predictor	ever_applied_for_le_job	Ever applied for LE job? (1=yes)
+predictor	total_n_of_times_not_hired	Total # of times not hired
+predictor	ever_been_a_member_of_ppd_or_other_lae_enforceme	Ever been a member of PPD or other lae enforcement agency? (1=yes)
+predictor	ever_applied_for_job_with_city_of_philadelphia	Ever applied for job with city of Philadelphia (1=yes)
+predictor	total_n_of_times_not_hired_for_city_job	Total # of times not hired for city job
+predictor	ever_used_solvents_inhalants_etc	Ever used solvents, inhalants, etc. (1=yes)
+predictor	ever_sold_solvents_inhalants_etc	Ever sold solvents, inhalants, etc. (1=yes)
+predictor	ever_sold_or_given_prescription_drugs	Ever sold or given prescription drugs (1=yes)
+predictor	possessed_marijuana_past_6_months	Possessed marijuana past 6 months (1=yes)
+predictor	ever_possessed_marijuana	Ever possessed marijuana (1=yes)
+predictor	used_marijuana_past_6_months	Used marijuana past 6 months (1=yes)
+predictor	ever_used_marijuana	Ever used marijuana (1=yes)
+predictor	ever_possessed_any_illegal_drug	Ever possessed any illegal drug (1=yes)
+predictor	ever_purchased_any_illegal_drug	Ever purchased any illegal drug (1=yes)
+predictor	ever_chipped_in_to_purchase_illegal_drug	"Ever ""chipped-in"" to purchase illegal drug (1=yes)"
+predictor	ever_used_any_illegal_drug	Ever used any illegal drug (1=yes)
+predictor	ever_been_present_when_someone_else_used_an_ille	Ever been present when someone else used an illegal drug (1=yes)
+predictor	ever_sold_any_type_of_illegal_drug	Ever sold any type of illegal drug (1=yes)
+predictor	now_or_ever_owned_firearm	Now or ever owned ﬁrearm (1=yes)
+predictor	ever_obtained_a_permit_to_carry_firearm	Ever obtained a permit to carry ﬁrearm (1=yes)
+predictor	polygraph_total_number_of_times_taken	Polygraph - total number of times taken
+predictor	polygraph_total_n_of_times_deception_indicated	Polygraph - total # of times deception indicated
+predictor	polygraph_total_n_of_inconclusive_tests	Polygraph - total # of inconclusive tests
+outcome	physical_abuse_ever	Physical Abuse (ever)
+outcome	verbal_abuse_ever	Verbal Abuse (ever)
+outcome	lack_of_service_ever	Lack of Service (ever)
+outcome	internal_investigations_ever	Internal Investigations (ever)
+outcome	off_duty_incidents_ever	Off Duty Incidents (ever)
+outcome	police_shootings_ever	Police Shootings (ever)
+outcome	other_misconduct	"“Other"" Misconduct"
+outcome	departmental_discipline	Departmental Discipline

@@ -1,0 +1,86 @@
+FROZEN NOTE, study 3158 (Chalfin, Danieli, Hillis, Jelveh, Luca, Ludwig and Mullainathan, 2016, American Economic Review
+Papers and Proceedings 106(5): 124-127, with the publisher's supplemental appendix of January 11, 2016).
+Written before any code was written or run. Clock (command date): Tue Dec 29 02:12:44 PST 2026
+
+WHAT THIS BUILD IS
+Route 3: the officer records (ICPSR/NACJD study 3977, Part 1 "Academy and Background Data", 1,949 officers) are released
+only under a restricted use agreement (the authors' package 113448 holds only a ReadMe saying so, and a license). No
+code or data of the authors exist. Our code, written from the article and the appendix, runs from an officer-level
+file to the main number, and is tested only on made-up files. Made-up data never give a number of the study.
+Target level: 4, mark "our code, never run on the authors' data".
+
+SEARCH FOR NEW MATERIALS (29 December 2026, 3 requests)
+gh search repos (two title queries): nothing. tools/datacite_search.py: only the known package 10.3886/E113448(V1) and the
+source data ICPSR 34414 (teachers) and 3977 (police). DataCite record of 3977 read: Part 1 has 1,949 officers, 17 classes,
+1991 to 1998; the codebook is behind icpsr.umich.edu, which refuses scripts, so the real column names are unknown.
+
+GATE (precedents 64 and 4640 against 1892 and 3485)
+The step that makes the number is stated: in each academy class, rank officers by predicted risk, remove the riskiest
+10 percent, replace them with officers drawn with replacement from the middle X percent of the same ranking, compare the
+number of officers with the outcome against the status quo, repeat 1,000 times and report the median (article p. 125;
+appendix section 4.3 and Table 5). The model is stated (stochastic gradient boosting, Bernoulli deviance, T, gamma and K
+chosen by five-fold cross-validation inside a random training set; appendix section 3). What is missing are parameters
+of these stated steps (training share, grids, seed, the bounds of "the middle", tie rules). Gate passes as 1892 and 3485:
+build at 4.
+
+MAIN NUMBER (target, for whoever later has the data)
+Shootings change by -4.81 percent (95 percent interval -8.82 to -0.20) when the ML-predicted riskiest decile is replaced
+from the middle of the ML distribution. Article p. 125 and Figure 1. Side numbers: the PPD ranking gives +1.92 percent
+(-3.87 to 7.71). Appendix Table 5, shootings: ML vs status quo -0.038 / -0.048 / -0.048 and PPD vs status quo 0.038 /
+0.029 / 0.019 for middle 33 / 50 / 66 percent.
+MATCH RULE, in full: within 4 percent in levels and the same direction; AND, because the number has three digits and a
+4 percent band (-4.62 to -5.00) would also pass the 50 percent range, it must round to -4.81 at two decimals. Both
+conditions hold together. The interval bounds are side numbers. The PPD +1.92 is a side number. Agreement between two of
+our own computations: less than 0.000005 apart.
+
+INPUTS EXPECTED (not available here)
+One officer-level file (one row per officer): officer id, academy class (17 classes), the PPD's rank of the applicant
+within the class, the predictors of appendix Table 2 (80 rows of that table; race is in the file and is NOT a predictor),
+and the eight outcome indicators of appendix Table 1 (ever, measured in 2000). The real names are unknown: the code reads
+a column map (inputs/columns.tsv) so it can be pointed at the archive's names without editing code. The made-up file uses
+names written from Table 2 and Table 1. Sizes: 1,949 rows, 17 classes of about 115; outcome means and predictor means
+near those of Tables 1 and 2; blanks in some predictors (the paper does not describe missing values).
+
+CHOICES THE PAPER LEAVES OPEN (switch name = default; place in the paper; reason)
+1. outcome = shooting_ever. Article p. 125, Figure 1. The headline outcome.
+2. middle_range = 0.66, centered (percentiles 17 to 83 of the within-class ranking). The article does not say which range
+   Figure 1 uses; appendix Table 5 prints PPD +0.019 only at 66 percent, which matches the article's +1.92, and ML -0.048
+   at 50 and 66. Options 0.33 and 0.50 (appendix Figures 1 to 3).
+3. middle_within = class. Appendix 4.3: "in each academy class". Option: pooled over classes.
+4. deselect_share = 0.10, within each class, number removed = round(0.10 x n in class), at least 1. Rounding rule not
+   printed; round half to even is Python's default, we use floor(0.1 n + 0.5).
+5. test_share = 0.5; split = simple random over officers, not stratified. Article p. 125 "randomly divide the data into a
+   training and test set"; share not printed. Reason for one half: appendix 4.2 gives N about 195 for the stacked
+   precision test of the top decile of both rankings, which fits two top deciles of a test set of about 975 officers.
+   Options: 0.2, 0.3. The deselection runs on the test set only (out-of-sample predictions).
+6. exercise_sample = test. The PPD exercise uses the same test officers as the ML exercise, so the two compare the same
+   people. Option: all officers for PPD.
+7. learner = sklearn GradientBoostingClassifier, loss log_loss (Bernoulli deviance), subsample = 0.5 (the "stochastic"
+   part; 0.5 is Friedman's and R gbm's default). Appendix section 3. The authors' software is not named.
+8. cv_grid: n_estimators T in {100, 300, 600}, learning_rate gamma in {0.005, 0.01, 0.05}, max_leaf_nodes K in {2, 4, 8};
+   five folds, stratified, scored by log loss (the model's own loss). Appendix section 3 names T, gamma, K and five folds;
+   the grid is not printed.
+9. missing values: median of the training set plus a 0/1 indicator for each predictor with a blank. Not described.
+10. race excluded from predictors (appendix 2.2, article p. 125). Not a choice, a rule; a test plants its inclusion.
+11. ppd_risk_direction = higher rank number = worse applicant = riskier. Article p. 125 "bottom-decile officers using the
+    rank-ordering of applicants"; the direction of the code is not printed.
+12. ties in predicted risk or PPD rank: broken by officer id order (stable sort).
+13. bootstrap: 1,000 draws (appendix 4.3); in each, for each class, draw the replacements with replacement from that
+    class's middle set; percent change = 100 x (pooled new count - pooled status-quo count) / pooled status-quo count over
+    all test officers. Point = median of the 1,000; interval = 2.5th and 97.5th percentiles (the article's interval
+    method is not printed). Seeds: split 2016, model 2016, bootstrap 2016.
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED
+a. Race used as a predictor (wrong feature filter).
+b. Ranking pooled over all classes instead of within class (wrong grouping), on a hand file where classes differ.
+c. Replacements drawn from the top of the distribution, or from the whole class, instead of the middle (wrong filter).
+d. Percent change divided by the count of retained officers instead of the status-quo count (wrong aggregation).
+e. PPD direction reversed.
+Plus a hand-computed example where the change is known exactly (all middle officers have the same outcome, so every
+bootstrap draw gives the same number).
+
+WHAT I HAD ALREADY SEEN OF THE RESULT
+The printed numbers above (article p. 125; appendix Table 5). Nothing computed. No data of the authors exist here.
+
+ADDED Tue Dec 29 02:16:03 PST 2026
+Correction to INPUTS EXPECTED: appendix Table 2 has 82 rows, 81 predictors plus race (counted by the generator when it read the table), not 80. Nothing else changed.

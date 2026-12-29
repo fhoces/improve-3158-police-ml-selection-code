@@ -1,0 +1,15 @@
+PASSED	hand example, within-class deselection (exact)	expected -5.2631578947368425	got -5.2631578947368425
+PASSED	PPD: the officer ranked last is the one removed	expected 10	got 10
+PASSED	race column present in the file, not among predictors	expected 0	got 0
+PASSED	bootstrap mean against the exact expectation (random file, 20,000 draws)	expected -31.766330115265305	got -31.7434375
+PASSED	same seed, same draws	expected 0.0	got 0.0
+PASSED	made-up file: officers and classes	expected 1949 and 17	got 1949 and 17
+PASSED	made-up file with a built-in signal: ML ranking lowers the outcome count (median < 0)	expected < 0	got -25.0
+PASSED	made-up file: ML does better than the weakly informative made-up PPD rank	expected < -5.7692	got -25.0
+PASSED	interval holds the median	expected lo <= median <= hi	got -30.769 -25.000 -17.308
+PASSED	planted error a. race used as a predictor: caught by 'race column present in the file, not among predictors'	expected check fails	got 1
+PASSED	planted error b. ranking pooled over classes: caught by 'hand example, within-class deselection (exact)'	expected check fails	got 5.2631578947368425
+PASSED	planted error c. replacements from the top, not the middle: caught by 'hand example, within-class deselection (exact)'	expected check fails	got 0.0
+PASSED	planted error c2. replacements from the whole class: caught by 'hand example, within-class deselection (exact)'	expected check fails	got -5.2631578947368425
+PASSED	planted error d. percent change over the new count: caught by 'hand example, within-class deselection (exact)'	expected check fails	got -5.555555555555555
+PASSED	planted error e. PPD direction reversed: caught by 'PPD: the officer ranked last is the one removed'	expected check fails	got 1
