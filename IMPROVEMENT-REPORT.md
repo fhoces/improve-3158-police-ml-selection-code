@@ -5,8 +5,8 @@
 | Study | Productivity and Selection of Human Capital with Machine Learning |
 | Authors | Aaron Chalfin, Oren Danieli, Andrew Hillis, Zubin Jelveh, Michael Luca, Jens Ludwig and Sendhil Mullainathan, 2016 |
 | Version used | American Economic Review: Papers and Proceedings 106(5): 124-127, https://doi.org/10.1257/aer.p20161029, with the publisher's supplemental appendix of January 11, 2016 |
-| Census score before | 3 of 7: method described in detail; no code or data published: the replication package holds only a note on how to ask for the restricted data, and a license |
-| Census score after | 4 of 7: code for the whole chain to the main result, written from the paper and its appendix; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published: the replication package holds only a note on how to ask for the restricted data, and a license |
+| Census score after | 3 of 6: code for the whole chain to the main result, written from the paper and its appendix; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.66 dollars at API list prices: 2.36 for the searches, the code and its checks and 2.30 for the second check and this repository |
